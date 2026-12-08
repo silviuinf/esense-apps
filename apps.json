@@ -1,10 +1,11 @@
 {
-  "version": "2026-12-07",
+  "version": "2026-12-08",
   "apps": [
     {
       "id": "eautosense",
       "name": "eAutoSense",
       "package": "auto.sense.ro",
+      "web": "https://silviuinf.github.io/eautosense.github.io/app/",
       "desc": {
         "ro": "Diagnosticare. Producători. Taxe de drum.",
         "en": "Diagnostics. Manufacturers. Road tolls.",
@@ -17,6 +18,7 @@
       "id": "edrinksense",
       "name": "eDrinkSense",
       "package": "ro.edrinksense.app",
+      "web": "https://silviuinf.github.io/edrinksense.github.io/app/",
       "desc": {
         "ro": "Energie, hidratare, gastronomie. Producători.",
         "en": "Energy, hydration, gastronomy. Producers.",
@@ -27,6 +29,7 @@
       "id": "ediscoversense",
       "name": "eDiscoverSense",
       "package": "ro.ediscoversense.app",
+      "web": "https://silviuinf.github.io/ediscoversense.github.io/app/",
       "desc": {
         "ro": "Locuri utile lângă tine. Găsești rapid ce ai nevoie în apropiere.",
         "en": "Useful places near you. Quickly find what you need nearby.",
@@ -39,6 +42,7 @@
       "id": "eactivitati",
       "name": "eActivitati",
       "package": "rev3.caen.ro",
+      "web": "https://silviuinf.github.io/eactivitati.github.io/app/",
       "desc": {
         "ro": "Clasificarea activităților economice CAEN, Rev. 3.",
         "en": "Classification of economic activities (CAEN, Rev. 3)."
@@ -48,6 +52,7 @@
       "id": "equizsense",
       "name": "eQuizSense",
       "package": "ro.equizsense.app",
+      "web": "https://silviuinf.github.io/equizsense.github.io/app/",
       "url": "https://play.google.com/apps/testing/ro.equizsense.app",
       "desc": {
         "ro": "Admitere. Rezidențiat. Magistratură. Subiecte date."

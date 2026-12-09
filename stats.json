@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-09T08:16Z",
+  "updated": "2026-12-09T09:07Z",
   "sources": {
     "google_play": "eroare",
-    "stripe": "eroare",
+    "stripe": "ok",
     "web": "eroare"
   },
   "totals": {
     "downloads": null,
     "active": null,
     "web_installs": null,
-    "purchases": null
+    "purchases": 0
   },
   "apps": [
     {
@@ -41,7 +41,7 @@
       "web_installs": null,
       "purchases": {
         "play": null,
-        "web": null
+        "web": 0
       }
     },
     {

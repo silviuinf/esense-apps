@@ -1,0 +1,11 @@
+{
+  "_info": "Cifre din Play Console, puse de mână (9 dec. 2026). Se folosesc doar cât timp citirea automată din Google Play nu merge. downloads = instalări de la publicare (suma lunară); active = dispozitive active lunar.",
+  "apps": {
+    "eautosense": {"downloads": 31, "active": 7},
+    "edrinksense": {"downloads": 25, "active": 6},
+    "ediscoversense": {"downloads": 19, "active": 6},
+    "eactivitati": {"downloads": 53, "active": 5},
+    "equizsense": {"downloads": 10, "active": null}
+  },
+  "purchases_play": null
+}

@@ -145,6 +145,13 @@ def attempt(name, fn):
 
 
 play, s_play = attempt('google play', play_stats)
+# cifre puse de mână (play_manual.json), folosite doar cât timp citirea automată din Google Play nu merge
+if play is None and os.path.exists(os.path.join(ROOT, 'play_manual.json')):
+    man = json.load(open(os.path.join(ROOT, 'play_manual.json'), encoding='utf-8'))
+    play = {k: v for k, v in man.get('apps', {}).items()}
+    play['_play_purchases'] = man.get('purchases_play')
+    s_play = 'manual'
+    log('google play: folosesc play_manual.json')
 web_paid, s_stripe = attempt('stripe', stripe_purchases)
 web, s_web = attempt('instalari web', web_installs)
 

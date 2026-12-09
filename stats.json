@@ -1,0 +1,55 @@
+{
+  "updated": "2026-12-09T08:16Z",
+  "sources": {
+    "google_play": "eroare",
+    "stripe": "eroare",
+    "web": "eroare"
+  },
+  "totals": {
+    "downloads": null,
+    "active": null,
+    "web_installs": null,
+    "purchases": null
+  },
+  "apps": [
+    {
+      "id": "eautosense",
+      "name": "eAutoSense",
+      "downloads": null,
+      "active": null,
+      "web_installs": null
+    },
+    {
+      "id": "edrinksense",
+      "name": "eDrinkSense",
+      "downloads": null,
+      "active": null,
+      "web_installs": null
+    },
+    {
+      "id": "ediscoversense",
+      "name": "eDiscoverSense",
+      "downloads": null,
+      "active": null,
+      "web_installs": null
+    },
+    {
+      "id": "eactivitati",
+      "name": "eActivitati",
+      "downloads": null,
+      "active": null,
+      "web_installs": null,
+      "purchases": {
+        "play": null,
+        "web": null
+      }
+    },
+    {
+      "id": "equizsense",
+      "name": "eQuizSense",
+      "downloads": null,
+      "active": null,
+      "web_installs": null
+    }
+  ]
+}

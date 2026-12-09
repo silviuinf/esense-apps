@@ -5,7 +5,7 @@ Rulează în GitHub Actions (.github/workflows/statistici.yml), o dată pe săpt
       stats/installs/installs_<pachet>_<AAAALL>_overview.csv  -> descărcări, instalări active
       sales/salesreport_<AAAALL>.zip                          -> cumpărări în aplicație (doar numărul)
   - Stripe: plățile finalizate prin linkul de plată eActivitati (doar numărul)
-  - contorul anonim de instalări web (iPhone), din Worker-ul Cloudflare: /stats
+  - contorul anonim de instalări web, din Worker-ul Cloudflare: /stats (<id> = iPhone, <id>_android = Android web)
 
 Variabile (GitHub -> Settings -> Secrets and variables -> Actions):
   GPLAY_SA_JSON   (secret) cheia JSON a contului de serviciu Google, invitat în Play Console
@@ -163,7 +163,8 @@ for a in APPS:
         'id': a['id'], 'name': a['name'],
         'downloads': p.get('downloads') if play else o.get('downloads'),
         'active': p.get('active') if play else o.get('active'),
-        'web_installs': (web or {}).get(a['id'], 0) if web is not None else o.get('web_installs'),
+        'web_installs': (web or {}).get(a['id'], 0) if web is not None else o.get('web_installs'),                       # iPhone (/app/)
+        'android_web_installs': (web or {}).get(a['id'] + '_android', 0) if web is not None else o.get('android_web_installs'),   # Android web (/web/)
     }
     if a['id'] == PAID_APP:
         op = o.get('purchases') or {}
@@ -185,6 +186,7 @@ data = {
     'sources': {'google_play': s_play, 'stripe': s_stripe, 'web': s_web},
     'totals': {
         'downloads': total('downloads'), 'active': total('active'), 'web_installs': total('web_installs'),
+        'android_web_installs': total('android_web_installs'),
         'purchases': (pur.get('play') or 0) + (pur.get('web') or 0) if (pur.get('play') is not None or pur.get('web') is not None) else None,
     },
     'apps': out_apps,

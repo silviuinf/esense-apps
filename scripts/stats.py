@@ -131,7 +131,9 @@ def web_installs():
     url = os.environ.get('COUNTER_URL', '').rstrip('/')
     if not url:
         raise RuntimeError('lipsește COUNTER_URL')
-    return json.load(urllib.request.urlopen(url + '/stats', timeout=30))
+    # Cloudflare respinge agentul implicit „Python-urllib” (403), deci trimitem un nume propriu
+    req = urllib.request.Request(url + '/stats', headers={'User-Agent': 'esense-apps-stats/1.0'})
+    return json.load(urllib.request.urlopen(req, timeout=30))
 
 
 def attempt(name, fn):

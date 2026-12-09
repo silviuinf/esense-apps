@@ -121,6 +121,19 @@ section{padding:72px 0;scroll-margin-top:64px}
 .mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
 .mail code{font:700 clamp(1rem,3vw,1.3rem) 'Manrope',sans-serif;padding:12px 18px;border-radius:16px;background:rgba(0,0,0,.05);border:1px solid var(--line);word-break:break-all}
 .toast{color:var(--lime);font-weight:700;font-size:14px;min-height:20px}
+/* în cifre (stats.json, actualizat săptămânal de GitHub Actions) */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:24px;padding:20px 22px;background:var(--surface)}
+.kpi b{display:block;font:800 clamp(1.6rem,4vw,2.3rem)/1.1 'Manrope',sans-serif} .kpi span{color:var(--muted);font-size:14px}
+.kpi.and b{color:var(--lime)} .kpi.ios b{color:#e0389b} .kpi.pay b{color:var(--violet)}
+.stats-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px;background:var(--surface);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.stats-table th,.stats-table td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}
+.stats-table th:first-child,.stats-table td:first-child{text-align:left;font-weight:700}
+.stats-table th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
+.stats-table tr:last-child td{border-bottom:0}
+.stats-wrap{overflow-x:auto}
+.stats-note{color:var(--muted2);font-size:13px;margin-top:12px}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted2);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* captură mărită */
@@ -133,7 +146,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#acasa"><b>e</b>eSense Apps</a>
-  <nav><a href="#aplicatii">Aplicații</a><a class="opt" href="#despre">Despre</a><a class="opt" href="#principii">Principii</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#aplicatii">Aplicații</a><a class="opt" href="#despre">Despre</a><a class="opt" href="#principii">Principii</a><a href="#contact">Contact</a><a class="opt" id="nav-cifre" href="#cifre" hidden>În cifre</a></nav>
 </div></header>
 
 <main id="acasa">
@@ -229,6 +242,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <a class="btn" href="https://www.facebook.com/esenseapps" target="_blank" rel="noopener">Pagina de Facebook</a></div>
   <div class="toast" id="toast" role="status"></div>
 </div></div></section>
+
+<section id="cifre" hidden><div class="wrap">
+  <div class="kicker">05 · În cifre</div>
+  <h2 class="sec-title">Descărcări, instalări și cumpărări.</h2>
+  <div class="kpis">
+    <div class="kpi and reveal"><b id="k-dl">—</b><span>descărcări din Google Play</span></div>
+    <div class="kpi and reveal"><b id="k-act">—</b><span>instalări active pe Android</span></div>
+    <div class="kpi ios reveal"><b id="k-web">—</b><span>instalări pe iPhone (web)</span></div>
+    <div class="kpi pay reveal"><b id="k-pay">—</b><span>cumpărări ale versiunii complete eActivitati</span></div>
+  </div>
+  <div class="stats-wrap reveal"><table class="stats-table">
+    <thead><tr><th>Aplicația</th><th>Descărcări Android</th><th>Active Android</th><th>Instalări iPhone</th></tr></thead>
+    <tbody id="stats-rows"></tbody></table></div>
+  <p class="stats-note" id="stats-note"></p>
+</div></section>
 </main>
 
 <footer><div class="wrap"><span>© 2026 eSense Apps · Silviu Mihalcea · <a href="https://www.facebook.com/esenseapps" target="_blank" rel="noopener">Facebook</a></span><span>Google Play și sigla Google Play sunt mărci comerciale ale Google LLC.</span></div></footer>
@@ -246,6 +274,19 @@ document.getElementById('copy').onclick = async () => {
 };
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .12}) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('on'));
+// „În cifre”: stats.json e actualizat săptămânal de GitHub Actions; dacă lipsește, secțiunea rămâne ascunsă
+fetch('stats.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
+  const f = v => v == null ? '—' : Number(v).toLocaleString('ro-RO');
+  const set = (id, v) => document.getElementById(id).textContent = f(v);
+  set('k-dl', s.totals.downloads); set('k-act', s.totals.active); set('k-web', s.totals.web_installs); set('k-pay', s.totals.purchases);
+  document.getElementById('stats-rows').innerHTML = s.apps.map(a =>
+    `<tr><td>${a.name}</td><td>${f(a.downloads)}</td><td>${f(a.active)}</td><td>${f(a.web_installs)}</td></tr>`).join('');
+  const d = new Date(s.updated.replace('Z', ':00Z'));
+  document.getElementById('stats-note').textContent = 'Actualizat săptămânal · ultima actualizare: ' +
+    (isNaN(d) ? s.updated : d.toLocaleDateString('ro-RO', {day: 'numeric', month: 'long', year: 'numeric'})) +
+    '. Instalările pe iPhone se numără anonim, de la 9 decembrie 2026.';
+  document.getElementById('cifre').hidden = false; document.getElementById('nav-cifre').hidden = false;
+}).catch(() => {});
 </script>
 </body>
 </html>

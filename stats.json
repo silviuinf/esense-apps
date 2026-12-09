@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T09:18Z",
+  "updated": "2026-12-09T09:37Z",
   "sources": {
     "google_play": "eroare",
     "stripe": "ok",
@@ -8,7 +8,7 @@
   "totals": {
     "downloads": null,
     "active": null,
-    "web_installs": 0,
+    "web_installs": 2,
     "purchases": 0
   },
   "apps": [
@@ -17,7 +17,7 @@
       "name": "eAutoSense",
       "downloads": null,
       "active": null,
-      "web_installs": 0
+      "web_installs": 1
     },
     {
       "id": "edrinksense",
@@ -31,7 +31,7 @@
       "name": "eDiscoverSense",
       "downloads": null,
       "active": null,
-      "web_installs": 0
+      "web_installs": 1
     },
     {
       "id": "eactivitati",

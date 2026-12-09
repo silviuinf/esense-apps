@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T12:19Z",
+  "updated": "2026-12-09T12:21Z",
   "sources": {
     "google_play": "manual",
     "stripe": "ok",
@@ -9,7 +9,7 @@
     "downloads": 138,
     "active": 24,
     "web_installs": 2,
-    "android_web_installs": 0,
+    "android_web_installs": 1,
     "purchases": 0
   },
   "apps": [
@@ -43,7 +43,7 @@
       "downloads": 53,
       "active": 5,
       "web_installs": 0,
-      "android_web_installs": 0,
+      "android_web_installs": 1,
       "purchases": {
         "play": null,
         "web": 0

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T12:42Z",
+  "updated": "2026-12-09T13:50Z",
   "sources": {
     "google_play": "manual",
     "stripe": "ok",
@@ -8,8 +8,8 @@
   "totals": {
     "downloads": 138,
     "active": 24,
-    "web_installs": 2,
-    "android_web_installs": 2,
+    "web_installs": 3,
+    "android_web_installs": 4,
     "purchases": 0
   },
   "apps": [
@@ -19,14 +19,14 @@
       "downloads": 31,
       "active": 7,
       "web_installs": 1,
-      "android_web_installs": 0
+      "android_web_installs": 2
     },
     {
       "id": "edrinksense",
       "name": "eDrinkSense",
       "downloads": 25,
       "active": 6,
-      "web_installs": 0,
+      "web_installs": 1,
       "android_web_installs": 1
     },
     {

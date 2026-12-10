@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T07:10Z",
+  "updated": "2026-12-10T14:41Z",
   "sources": {
     "google_play": "ok",
     "stripe": "ok",
@@ -9,7 +9,7 @@
     "downloads": 139,
     "active": 58,
     "web_installs": 3,
-    "android_web_installs": 4,
+    "android_web_installs": 6,
     "purchases": 0
   },
   "apps": [
@@ -35,7 +35,7 @@
       "downloads": 20,
       "active": 13,
       "web_installs": 1,
-      "android_web_installs": 0
+      "android_web_installs": 1
     },
     {
       "id": "eactivitati",
@@ -55,7 +55,7 @@
       "downloads": 10,
       "active": 7,
       "web_installs": 0,
-      "android_web_installs": 0
+      "android_web_installs": 1
     }
   ]
 }

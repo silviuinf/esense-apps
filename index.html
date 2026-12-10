@@ -124,7 +124,7 @@ section{padding:72px 0;scroll-margin-top:64px}
 .mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
 .mail code{font:700 clamp(1rem,3vw,1.3rem) 'Manrope',sans-serif;padding:12px 18px;border-radius:16px;background:rgba(0,0,0,.05);border:1px solid var(--line);word-break:break-all}
 .toast{color:var(--lime);font-weight:700;font-size:14px;min-height:20px}
-/* în cifre (stats.json, actualizat săptămânal de GitHub Actions) */
+/* în cifre (stats.json, actualizat zilnic de GitHub Actions) */
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:28px}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{border:1px solid var(--line);border-radius:24px;padding:20px 22px;background:var(--surface)}
@@ -278,7 +278,7 @@ document.getElementById('copy').onclick = async () => {
 };
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .12}) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('on'));
-// „În cifre”: stats.json e actualizat săptămânal de GitHub Actions; dacă lipsește, secțiunea rămâne ascunsă
+// „În cifre”: stats.json e actualizat zilnic de GitHub Actions; dacă lipsește, secțiunea rămâne ascunsă
 fetch('stats.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
   const f = v => v == null ? '—' : Number(v).toLocaleString('ro-RO');
   const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = f(v); };
@@ -286,7 +286,7 @@ fetch('stats.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json
   document.getElementById('stats-rows').innerHTML = s.apps.map(a =>
     `<tr><td>${a.name}</td><td>${f(a.downloads)}</td><td>${f(a.active)}</td><td>${f(a.web_installs)}</td><td>${f(a.android_web_installs)}</td></tr>`).join('');
   const d = new Date(s.updated.replace('Z', ':00Z'));
-  document.getElementById('stats-note').textContent = 'Actualizat săptămânal · ultima actualizare: ' +
+  document.getElementById('stats-note').textContent = 'Actualizat zilnic · ultima actualizare: ' +
     (isNaN(d) ? s.updated : d.toLocaleDateString('ro-RO', {day: 'numeric', month: 'long', year: 'numeric'})) +
     '. Instalările web se numără anonim: pe iPhone de la 9 decembrie 2026, pe Android web de la lansarea variantei web.';
   document.getElementById('cifre').hidden = false; document.getElementById('nav-cifre').hidden = false;

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T01:08Z",
+  "updated": "2026-12-12T01:11Z",
   "sources": {
     "google_play": "ok",
     "stripe": "ok",
@@ -7,9 +7,9 @@
   },
   "totals": {
     "downloads": 144,
-    "active": 67,
+    "active": 59,
     "web_installs": 3,
-    "android_web_installs": 6,
+    "android_web_installs": 11,
     "purchases": 0
   },
   "apps": [
@@ -17,33 +17,33 @@
       "id": "eautosense",
       "name": "eAutoSense",
       "downloads": 32,
-      "active": 16,
+      "active": 14,
       "web_installs": 1,
-      "android_web_installs": 2
+      "android_web_installs": 3
     },
     {
       "id": "edrinksense",
       "name": "eDrinkSense",
       "downloads": 26,
-      "active": 14,
+      "active": 12,
       "web_installs": 1,
-      "android_web_installs": 1
+      "android_web_installs": 2
     },
     {
       "id": "ediscoversense",
       "name": "eDiscoverSense",
       "downloads": 21,
-      "active": 14,
+      "active": 13,
       "web_installs": 1,
-      "android_web_installs": 1
+      "android_web_installs": 2
     },
     {
       "id": "eactivitati",
       "name": "eActivitati",
       "downloads": 54,
-      "active": 14,
+      "active": 13,
       "web_installs": 0,
-      "android_web_installs": 1,
+      "android_web_installs": 2,
       "purchases": {
         "play": 0,
         "web": 0
@@ -53,9 +53,9 @@
       "id": "equizsense",
       "name": "eQuizSense",
       "downloads": 11,
-      "active": 9,
+      "active": 7,
       "web_installs": 0,
-      "android_web_installs": 1
+      "android_web_installs": 2
     }
   ]
 }

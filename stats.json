@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T14:39Z",
+  "updated": "2026-12-15T04:32Z",
   "sources": {
     "google_play": "ok",
     "stripe": "ok",
@@ -8,8 +8,8 @@
   "totals": {
     "downloads": 151,
     "active": 75,
-    "web_installs": 3,
-    "android_web_installs": 16,
+    "web_installs": 5,
+    "android_web_installs": 26,
     "purchases": 0
   },
   "apps": [
@@ -18,8 +18,8 @@
       "name": "eAutoSense",
       "downloads": 33,
       "active": 18,
-      "web_installs": 1,
-      "android_web_installs": 4
+      "web_installs": 2,
+      "android_web_installs": 6
     },
     {
       "id": "edrinksense",
@@ -27,15 +27,15 @@
       "downloads": 27,
       "active": 15,
       "web_installs": 1,
-      "android_web_installs": 3
+      "android_web_installs": 5
     },
     {
       "id": "ediscoversense",
       "name": "eDiscoverSense",
       "downloads": 22,
       "active": 15,
-      "web_installs": 1,
-      "android_web_installs": 3
+      "web_installs": 2,
+      "android_web_installs": 5
     },
     {
       "id": "eactivitati",
@@ -43,7 +43,7 @@
       "downloads": 56,
       "active": 17,
       "web_installs": 0,
-      "android_web_installs": 3,
+      "android_web_installs": 5,
       "purchases": {
         "play": 0,
         "web": 0
@@ -55,7 +55,7 @@
       "downloads": 13,
       "active": 10,
       "web_installs": 0,
-      "android_web_installs": 3
+      "android_web_installs": 5
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T14:42Z",
+  "updated": "2026-12-19T13:52Z",
   "sources": {
     "google_play": "ok",
     "stripe": "ok",
@@ -7,7 +7,7 @@
   },
   "totals": {
     "downloads": 151,
-    "active": 60,
+    "active": 61,
     "web_installs": 5,
     "android_web_installs": 30,
     "purchases": 0
@@ -17,7 +17,7 @@
       "id": "eautosense",
       "name": "eAutoSense",
       "downloads": 33,
-      "active": 13,
+      "active": 14,
       "web_installs": 2,
       "android_web_installs": 6
     },

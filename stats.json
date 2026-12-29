@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T18:35Z",
+  "updated": "2026-12-29T12:44Z",
   "sources": {
     "google_play": "ok",
     "stripe": "ok",
@@ -7,7 +7,7 @@
   },
   "totals": {
     "downloads": 153,
-    "active": 62,
+    "active": 58,
     "web_installs": 5,
     "android_web_installs": 40,
     "purchases": 0
@@ -17,7 +17,7 @@
       "id": "eautosense",
       "name": "eAutoSense",
       "downloads": 33,
-      "active": 15,
+      "active": 13,
       "web_installs": 2,
       "android_web_installs": 8
     },
@@ -33,7 +33,7 @@
       "id": "ediscoversense",
       "name": "eDiscoverSense",
       "downloads": 23,
-      "active": 14,
+      "active": 13,
       "web_installs": 2,
       "android_web_installs": 8
     },
@@ -41,7 +41,7 @@
       "id": "eactivitati",
       "name": "eActivitati",
       "downloads": 57,
-      "active": 16,
+      "active": 15,
       "web_installs": 0,
       "android_web_installs": 8,
       "purchases": {

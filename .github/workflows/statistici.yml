@@ -1,10 +1,18 @@
-# Statistici săptămânale (descărcări, instalări, cumpărări) -> stats.json, afișat pe site în secțiunea „În cifre”.
-# Rulează lunea dimineață; se poate porni și de mână: Actions -> Statistici -> Run workflow.
+# Statistici zilnice (descărcări, instalări, cumpărări) -> stats.json, afișat pe site în secțiunea „În cifre”.
+# Programat de două ori pe noapte: 23:23 și 05:23 ora României (21:23 și 03:23 UTC; vara, cu o oră mai târziu).
+# GitHub pornește rulările programate cu întârziere (în decembrie 2026: 6-20 de ore), de aceea sunt puse noaptea,
+# în afara orei fixe, ca cifrele să fie gata de regulă dimineața.
+# Se poate porni și de mână: Actions -> Statistici -> Run workflow.
 name: Statistici
 on:
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '23 21 * * *'
+    - cron: '23 3 * * *'
   workflow_dispatch:
+# dacă cele două rulări pornesc deodată, a doua o așteaptă pe prima
+concurrency:
+  group: statistici
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -12,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # ultima versiune, și după ce a așteptat altă rulare
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

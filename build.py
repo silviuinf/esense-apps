@@ -1,7 +1,7 @@
 """Pagina de prezentare eSense Apps (pentru depozitul GitHub „esense-apps”, GitHub Pages).
 Generează index.html autonom: pictogramele și capturile sunt incluse în fișier (base64), deci se urcă un singur fișier.
 Folosire:  python build.py      → index.html
-Datele aplicațiilor (texte, stare, capturi) sunt în lista APPS de mai jos."""
+Datele aplicațiilor (texte, stare, capturi) sunt în lista APPS de mai jos. Capturile le reface scripts/capturi_fise.py."""
 import base64, io, os, re
 from html import escape
 from PIL import Image
@@ -10,9 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PLAY = 'https://play.google.com/store/apps/details?id='
 TEST = 'https://play.google.com/apps/testing/'
 PLAYLIST = 'https://www.youtube.com/playlist?list=PLQZA61Z1rzEw'   # playlist „app.googleplay”, toate prezentările video
-EMAIL = 'silviuinf@yahoo.com'   # adresa de contact publică din fișele Google Play
 FB = 'https://www.facebook.com/esenseapps'   # pagina de Facebook eSense Apps
-ANDROID_WEB = True   # varianta web pentru Android (/web/, din C:/claude.web): True = apar butonul android.web și cifrele „Android (web)”
+ANDROID_WEB = True   # varianta web pentru Android (/web/, din C:/claude.web): True = apar butonul versiune.web (Android/Windows) și cifrele „Android/Windows (web)”
 GROUP = 'https://groups.google.com/g/esense-testers'   # grupul Google = lista de testeri din Play Console
 
 APPS = [
@@ -26,7 +25,7 @@ APPS = [
                 'Pe Acasă: căutare rapidă și ultimele noutăți pentru agenții economici',
                 'Favorite, română / engleză, funcționează fără internet'],
          ss=r'C:\claude.ai\esense-apps\screenshots\eactivitati',
-         shots=['01-acasa.jpg', '02-cautare-rev2.jpg', '03-fisa-clasei.jpg', '04-convertor.jpg', '05-sectiuni.jpg'],
+         shots=['01-acasa.jpg', '02-cautare-rev2.jpg', '03-fisa-clasei.jpg', '04-convertor.jpg', '05-utile.jpg'],
          video='https://youtu.be/8wpJM_Lphgg',
          privacy='https://silviuinf.github.io/eactivitati.github.io/privacy.html',
          ios='https://silviuinf.github.io/eactivitati.github.io/app/'),
@@ -54,23 +53,24 @@ APPS = [
                 'Școli, muzee, teatre, parcuri, gări și piețe',
                 'Știați că / Curiozități: lucruri interesante despre locuri',
                 'Traseu în Google Maps; 5 limbi; fără cont'],
-         ss=r'C:\claude.learn\discover-android\store\screenshots',
-         shots=['01-scoli-cluj.png', '04-farmacii.png', '05-farmacii-homeopate.png', '06-farmacie-homeopata-detaliu.png', '08-gari-tema-intunecata.png'],
+         ss=r'C:\claude.ai\esense-apps\screenshots\ediscoversense',
+         shots=['01-scoli.jpg', '02-muzee.jpg', '03-farmacii.jpg', '04-farmacie-detaliu.jpg', '05-gari.jpg'],
          video='https://youtu.be/zUGsHX7mP1I',
          privacy='https://silviuinf.github.io/ediscoversense.github.io/privacy.html',
          ios='https://silviuinf.github.io/ediscoversense.github.io/app/'),
     dict(name='eDrinkSense', pkg='ro.edrinksense.app', live=True, color='#d08a3c', emoji='☕',
          icon=r'C:\claude.drinks\marci-android\icon\icon-1024.png',
-         short='Mărci de cafea, ceai, apă, bere, vin și șampanie, produse tradiționale și, nou, o Enciclopedie cu peste 40 de rețete de băuturi.',
+         short='Mărci de cafea, ceai, cacao, apă, bere, vin și șampanie, produse tradiționale și o Enciclopedie cu peste 40 de rețete de băuturi.',
          feats=['Povestea a peste 700 de mărci: producător, istorie, premii',
-                'Nou: Enciclopedie despre apă, cafea, ceai și tutun, pe capitole, cu glosar și surse',
+                'Nou: Cacao și ciocolată – marii producători și mărcile celebre (Mars, Ferrero, Lindt, Nestlé…)',
+                'Enciclopedie despre apă, cafea, ceai, cacao și tutun, pe capitole, cu glosar și surse',
                 'Nou: peste 40 de rețete de băuturi din toată lumea, cu ingrediente, cantități și pași de preparare',
                 'Toate cele 69 de ape minerale din România, pe hartă',
                 '211 produse tradiționale din toată lumea, acum în Gastronomie',
                 'Recomandări practice și Știați că / Curiozități / Descoperă',
                 'Interfață în română, engleză și franceză'],
-         ss=r'C:\claude.ai\esense-apps\screenshots\edrinksense-2026-12',   # capturi cu Enciclopedia și Rețetele (22 decembrie 2026)
-         shots=['01-acasa.jpg', '02-enciclopedie-espresso.jpg', '03-retete.jpg', '04-reteta-frappe.jpg', '05-traditionale-sarmale.jpg'],
+         ss=r'C:\claude.ai\esense-apps\screenshots\edrinksense',
+         shots=['01-acasa.jpg', '02-cacao.jpg', '03-retete.jpg', '04-reteta-frappe.jpg', '05-traditionale-sarmale.jpg'],
          video='https://youtu.be/gpd_CqlfIXY',
          privacy='https://silviuinf.github.io/edrinksense.github.io/privacy.html',
          ios='https://silviuinf.github.io/edrinksense.github.io/app/'),
@@ -80,12 +80,14 @@ APPS = [
          feats=['Probleme din culegerile de admitere la facultate, pe capitole și subcapitole',
                 'Secțiuni noi Rezidențiat și Magistratură: simulări, cazuri, grile de la ultimele sesiuni',
                 'Fiecare problemă are răspunsul, iar multe au și rezolvarea',
+                'Nou: Formule matematice pentru clasele V–XII, cu lecții explicate și exemple',
+                'Nou: Tabel periodic interactiv: fișele celor 118 elemente, masă molară, comparații și exerciții',
                 'Favorite, cu posibilitatea de a le trimite mai departe',
                 'Teste cu scor, din toate materiile sau dintr-un capitol',
                 'Știați că / Curiozități din științe',
                 'Funcționează fără internet (offline)'],
          ss=r'C:\claude.ai\esense-apps\screenshots\equizsense',
-         shots=['01-acasa.jpg', '02-matematica.jpg', '03-chimie.jpg', '04-rezidentiat.jpg', '05-magistratura.jpg'],
+         shots=['01-acasa.jpg', '02-rezolvare.jpg', '03-formule.jpg', '04-tabel-periodic.jpg', '05-rezidentiat.jpg'],
          video='https://youtu.be/llvjvf9Idkw',
          privacy='https://silviuinf.github.io/equizsense.github.io/privacy.html',
          ios='https://silviuinf.github.io/equizsense.github.io/app/'),
@@ -187,13 +189,13 @@ def card(a, i):
         btn = '<span class="btn android soon" title="În curând pe Google Play" aria-disabled="true">Google Play</span>' if a.get('nobtn') else (f'<a class="btn" href="{GROUP}" target="_blank" rel="noopener"><span class="step">1</span>Intră în grupul de testeri</a>'
                                           f'<a class="btn primary" href="{TEST}{a["pkg"]}" target="_blank" rel="noopener"><span class="step">2</span>Instalează versiunea de test</a>')
         pkg_line = f'<p class="pkg">{a["pkg"]}</p>'
-    # ordinea: stânga Google Play, mijloc ▶ YouTube, dreapta ios.web cu android.web dedesubt
+    # 3 coloane, fiecare pe 2 rânduri: Google Play + YouTube | versiune.web + „Android și Windows” | ios.web + „Apple”
     btn += f'<a class="link" href="{a["video"]}" target="_blank" rel="noopener">▶ YouTube</a>' if a.get('video') else ''
-    if a.get('ios'):   # varianta web: iPhone din Safari; Android din Chrome
-        web = f'<a class="btn ios" href="{a["ios"]}" target="_blank" rel="noopener" title="Deschide în Safari, apoi Partajează → Adaugă pe ecranul principal">ios.web</a>'
+    btn = f'<div class="foot-col">{btn}</div>'
+    if a.get('ios'):   # varianta web: Android și Windows din Chrome sau Edge; iPhone din Safari
         if ANDROID_WEB:
-            web += f'<a class="btn android-web" href="{a["ios"].replace('/app/', '/web/')}" target="_blank" rel="noopener" title="Deschide în Chrome, apoi Instalează">android.web</a>'
-        btn += f'<div class="web-group">{web}</div>'
+            btn += f'<div class="foot-col"><a class="btn android-web" href="{a["ios"].replace('/app/', '/web/')}" target="_blank" rel="noopener" title="Android și Windows: deschide în Chrome sau Edge, apoi Instalează. Fără reclame, merge și offline">versiune.web</a><small>Android și Windows</small></div>'
+        btn += f'<div class="foot-col"><a class="btn ios" href="{a["ios"]}" target="_blank" rel="noopener" title="Deschide în Safari, apoi Partajează → Adaugă pe ecranul principal">ios.web</a><small>Apple</small></div>'
     video = ''
     ver = app_version(a.get('pkg'))
     if ver and not a.get('web'):
@@ -211,13 +213,13 @@ def card(a, i):
 
 def page():
     # cât ANDROID_WEB = False, pagina rămâne fără varianta web pentru Android
-    AWEB_NOTE = ' Toate aplicațiile merg și pe web, cu butonul <span class="android-tag">android.web</span>: le deschizi în Chrome și apeși „Instalează”.' if ANDROID_WEB else ''
-    AWEB_KPI = '    <div class="kpi and reveal"><b id="k-aweb">—</b><span>instalări pe Android (web)</span></div>\n' if ANDROID_WEB else ''
+    AWEB_NOTE = ' Toate aplicațiile merg și pe web, pe Android și Windows, cu butonul <span class="android-tag">versiune.web</span>: le deschizi în Chrome sau Edge și apeși „Instalează”. <b>Versiunile web sunt fără reclame și funcționează offline</b>, după prima deschidere.' if ANDROID_WEB else ''
+    AWEB_KPI = '    <div class="kpi and reveal"><b id="k-aweb">—</b><span>instalări pe Android/Windows (web)</span></div>\n' if ANDROID_WEB else ''
     WEB_TH = '<th>iPhone (web)</th>' if ANDROID_WEB else '<th>Instalări iPhone</th>'
-    AWEB_TH = '<th>Android (web)</th>' if ANDROID_WEB else ''
+    AWEB_TH = '<th>Android/Windows (web)</th>' if ANDROID_WEB else ''
     AWEB_TD = '<td>${f(a.android_web_installs)}</td>' if ANDROID_WEB else ''
     KPI_N = 5 if ANDROID_WEB else 4
-    WEB_NOTE = ('Instalările web se numără anonim: pe iPhone de la 9 decembrie 2026, pe Android web de la lansarea variantei web.' if ANDROID_WEB
+    WEB_NOTE = ('Instalările web se numără anonim: pe iPhone de la 9 decembrie 2026, pe Android și Windows de la lansarea versiunii web.' if ANDROID_WEB
                 else 'Instalările pe iPhone se numără anonim, de la 9 decembrie 2026.')
     return f'''<!doctype html>
 <html lang="ro">
@@ -254,7 +256,8 @@ header{{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);backdr
 .nav nav{{display:flex;gap:4px}}
 .nav nav a{{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}}
 .nav nav a:hover{{color:var(--text);background:rgba(0,0,0,.05)}}
-@media (max-width:640px){{.nav nav a.opt{{display:none}}}}
+.nav nav a{{white-space:nowrap}}
+@media (max-width:640px){{.nav nav{{gap:0}} .nav nav a{{padding:10px 7px;font-size:13px}}}} @media (max-width:400px){{.nav nav a{{padding:10px 5px;font-size:12.5px}} .nav .logo{{font-size:15px;gap:7px;white-space:nowrap}}}}
 /* prima secțiune */
 .hero{{position:relative;padding:72px 0 64px;overflow:hidden}}
 .blob{{position:absolute;border-radius:50%;filter:blur(100px);opacity:.22;pointer-events:none}}
@@ -308,11 +311,12 @@ section{{padding:72px 0;scroll-margin-top:64px}}
   border:1px solid var(--line);overflow:hidden}}
 .app::before{{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}}
 .app::after{{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:var(--c);opacity:.14;filter:blur(60px);pointer-events:none}}
-.app-head{{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}}
+.app-head{{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center}}
 .icon{{width:72px;height:72px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.4)}}
 .app h3{{font-size:22px}} .pkg{{margin:0;color:var(--muted2);font-size:13px}} .ver{{margin:2px 0 0;color:var(--muted2);font-size:12px;font-variant-numeric:tabular-nums}}
 .head-side{{display:flex;flex-direction:column;align-items:flex-end;gap:6px}}
 .head-side .link{{font-size:12.5px;white-space:nowrap}}
+@media (max-width:520px){{.app-head{{grid-template-columns:72px minmax(0,1fr)}} .head-side{{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}}}   /* telefon: eticheta și Confidențialitate pe rândul lor, ca să nu strângă pictograma */
 .badge{{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}}
 .badge.live{{background:rgba(163,230,53,.15);color:var(--lime)}} .badge.test{{background:rgba(34,211,238,.14);color:var(--cyan)}}
 .short{{margin:0;font-weight:600}}
@@ -322,14 +326,10 @@ section{{padding:72px 0;scroll-margin-top:64px}}
 @media (max-width:520px){{.shots{{grid-template-columns:repeat(3,1fr)}}}}
 .shot{{padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;cursor:zoom-in;aspect-ratio:9/16}}
 .shot img{{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .3s}} .shot:hover img{{transform:scale(1.04)}}
-.app-foot{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:auto;padding-top:6px}}
-.app-foot .android{{grid-column:1;justify-self:start}}   /* stânga: Pe Google Play, mijloc: YouTube, dreapta: ios.web + android.web */
-.app-foot .android-group{{grid-column:1;justify-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:8px}}
-.app-foot .link{{grid-column:2;justify-self:center}}
-.app-foot .ios{{grid-column:3;justify-self:end}}
-.app-foot .web-group{{grid-column:3;justify-self:end;display:flex;flex-direction:column;align-items:stretch;gap:8px}}   /* dreapta: ios.web, dedesubt android.web, aceeași lățime */
-.app-foot .btn,.app-foot .link{{white-space:nowrap}}
-@media (max-width:520px){{.app-foot{{grid-template-columns:1fr auto;gap:10px 12px}} .app-foot .android{{grid-column:1;grid-row:1}} .app-foot .link{{grid-column:1;grid-row:2;justify-self:start}} .app-foot .web-group{{grid-column:2;grid-row:1/span 2}}}}   /* telefon: stânga Google Play + YouTube, dreapta ios.web + android.web */
+.app-foot{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto;padding-top:6px}}   /* Google Play + YouTube | versiune.web | ios.web */
+.foot-col{{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(22px,auto);gap:8px;justify-items:stretch;align-content:start;text-align:center;min-width:0}}
+.foot-col .btn{{white-space:nowrap}} .foot-col .link{{justify-self:center;font-size:13px;line-height:1.35;white-space:nowrap}} .foot-col small{{color:var(--muted2);font-size:13px;line-height:1.35}}
+@media (max-width:520px){{.app-foot{{gap:8px}} .foot-col .btn{{padding:0 6px;font-size:13.5px}} .foot-col small,.foot-col .link{{font-size:12px}}}} @media (max-width:400px){{.app-foot{{gap:6px}} .foot-col .btn{{padding:0 2px;font-size:12.5px}}}}
 .link{{color:var(--muted2);font-size:14px}}
 .step{{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.1);font-size:12px;font-weight:800;margin-right:2px}}
 .btn.primary .step{{background:rgba(0,0,0,.15)}} .link:hover{{color:var(--text)}}
@@ -338,16 +338,6 @@ section{{padding:72px 0;scroll-margin-top:64px}}
 .checks{{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}}
 .checks li{{padding-left:30px;position:relative}} .checks li::before{{content:"✓";position:absolute;left:0;width:20px;height:20px;border-radius:50%;
   background:rgba(163,230,53,.18);color:var(--lime);font-size:12px;font-weight:800;display:grid;place-items:center;top:3px}}
-/* principii */
-.rules{{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}}
-@media (max-width:900px){{.rules{{grid-template-columns:repeat(2,1fr)}}}} @media (max-width:520px){{.rules{{grid-template-columns:1fr}}}}
-.rule{{border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--surface)}}
-.rule small{{color:var(--lime);font-weight:800;letter-spacing:.16em}} .rule h3{{font-size:20px;margin:8px 0}} .rule p{{color:var(--muted);margin:0;font-size:15px}}
-/* contact */
-.contact{{border:1px solid var(--line);border-radius:32px;padding:clamp(24px,5vw,48px);background:radial-gradient(circle at 15% 0%,rgba(124,58,237,.35),transparent 55%),var(--surface)}}
-.mail{{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}}
-.mail code{{font:700 clamp(1rem,3vw,1.3rem) 'Manrope',sans-serif;padding:12px 18px;border-radius:16px;background:rgba(0,0,0,.05);border:1px solid var(--line);word-break:break-all}}
-.toast{{color:var(--lime);font-weight:700;font-size:14px;min-height:20px}}
 /* în cifre (stats.json, actualizat zilnic de GitHub Actions) */
 .kpis{{display:grid;grid-template-columns:repeat({KPI_N},1fr);gap:16px;margin-top:28px}}
 @media (max-width:900px){{.kpis{{grid-template-columns:repeat(2,1fr)}}}}
@@ -365,6 +355,10 @@ footer{{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted2)
 footer .wrap{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}}
 /* captură mărită */
 #lb{{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:none;place-items:center;padding:20px;cursor:zoom-out}}
+#lb button{{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#14121f;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}}
+#lb button:hover{{background:#fff}} #lb button:focus-visible{{outline:3px solid var(--cyan);outline-offset:2px}} #lb-prev{{left:max(10px,calc(50% - 360px))}} #lb-next{{right:max(10px,calc(50% - 360px))}}
+#lb-n{{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font-size:13px;font-weight:700}}
+@media (max-width:520px){{#lb button{{width:46px;height:46px}}}}
 #lb.on{{display:grid}} #lb img{{max-height:92vh;width:auto;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
 .reveal{{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}} .reveal.on{{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}} .reveal{{opacity:1;transform:none;transition:none}} .phone{{animation:none!important}}}}
@@ -373,14 +367,14 @@ footer .wrap{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#acasa"><b>e</b>eSense Apps</a>
-  <nav><a href="#aplicatii">Aplicații</a><a class="opt" href="#despre">Despre</a><a class="opt" href="#principii">Principii</a><a href="#contact">Contact</a><a class="opt" id="nav-cifre" href="#cifre" hidden>În cifre</a></nav>
+  <nav><a href="#aplicatii">Aplicații</a><a href="#despre">Despre</a><a id="nav-cifre" href="#cifre" hidden>În cifre</a></nav>
 </div></header>
 
 <main id="acasa">
 
 <section id="aplicatii"><div class="wrap">
   <p class="ios-note android-note reveal"><b>Pentru Android:</b> instalare sigură, direct din Google Play, sursa oficială: aplicațiile sunt verificate de Google Play Protect, fără fișiere din surse necunoscute, și se actualizează automat.{AWEB_NOTE}</p>
-  <div class="ios-note reveal"><b>Pentru iPhone:</b> toate cele 5 aplicații merg pe web, cu instalare din Safari, folosire fără internet și actualizare automată.
+  <div class="ios-note reveal"><b>Pentru iPhone:</b> toate cele 5 aplicații merg pe web, cu instalare din Safari, <b>fără reclame</b>, folosire <b>offline</b> și actualizare automată.
     <div class="ios-steps"><b>Instalarea unei aplicații:</b>
     <ol>
       <li>Deschizi aplicația în Safari, cu butonul <span class="ios-tag">ios.web</span>. Jos ar trebui să apară o bulă cu „Adaugă pe ecranul principal”.</li>
@@ -408,30 +402,8 @@ footer .wrap{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
   </div>
 </div></section>
 
-<section id="principii"><div class="wrap">
-  <div class="kicker">03 · Principii</div>
-  <h2 class="sec-title">Patru reguli, în fiecare aplicație.</h2>
-  <div class="rules" style="margin-top:28px">
-    <div class="rule reveal"><small>01</small><h3>Simplu</h3><p>Dacă are nevoie de manual, e prea complicat. Fiecare ecran răspunde la o singură întrebare.</p></div>
-    <div class="rule reveal"><small>02</small><h3>Rapid</h3><p>Deschizi aplicația și ești deja în lucru. Fără încărcări lungi, fără pași în plus.</p></div>
-    <div class="rule reveal"><small>03</small><h3>Util</h3><p>O funcție există doar dacă rezolvă o nevoie reală. Restul e zgomot și rămâne afară.</p></div>
-    <div class="rule reveal"><small>04</small><h3>Frumos</h3><p>Designul nu e decor. E respect pentru timpul și atenția celui care folosește aplicația.</p></div>
-  </div>
-</div></section>
-
-<section id="contact"><div class="wrap"><div class="contact reveal">
-  <div class="kicker">04 · Contact</div>
-  <h2 class="sec-title">Ai o idee sau o sugestie?<br><span class="grad">Scrie-mi.</span></h2>
-  <p class="sec-lead" style="margin-bottom:0">Feedback la o aplicație, o eroare găsită, o idee de aplicație nouă sau o colaborare: răspund la toate mesajele.</p>
-  <div class="mail"><code id="em">{EMAIL}</code>
-    <button class="btn" id="copy" type="button">Copiază adresa</button>
-    <a class="btn primary" href="mailto:{EMAIL}">Trimite e-mail</a>
-    <a class="btn" href="{FB}" target="_blank" rel="noopener">Pagina de Facebook</a></div>
-  <div class="toast" id="toast" role="status"></div>
-</div></div></section>
-
 <section id="cifre" hidden><div class="wrap">
-  <div class="kicker">05 · În cifre</div>
+  <div class="kicker">03 · În cifre</div>
   <h2 class="sec-title">Descărcări, instalări și cumpărări.</h2>
   <div class="kpis">
     <div class="kpi and reveal"><b id="k-dl">—</b><span>descărcări din Google Play</span></div>
@@ -448,17 +420,37 @@ footer .wrap{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
 
 <footer><div class="wrap"><span>© 2026 eSense Apps · Silviu Mihalcea · <a href="{FB}" target="_blank" rel="noopener">Facebook</a></span><span>Google Play și sigla Google Play sunt mărci comerciale ale Google LLC.</span></div></footer>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Captură de ecran mărită"><img alt=""></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Captură de ecran mărită"><img alt=""><button id="lb-prev" type="button" aria-label="Imaginea anterioară"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="lb-next" type="button" aria-label="Imaginea următoare"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span id="lb-n" aria-live="polite"></span></div>
 <script>
 const lb = document.getElementById('lb');
-document.querySelectorAll('.shot').forEach(b => b.onclick = () => {{ lb.querySelector('img').src = b.querySelector('img').src; lb.classList.add('on'); }});
-lb.onclick = () => lb.classList.remove('on');
-addEventListener('keydown', e => {{ if (e.key === 'Escape') lb.classList.remove('on'); }});
-document.getElementById('copy').onclick = async () => {{
-  const t = document.getElementById('toast');
-  try {{ await navigator.clipboard.writeText('{EMAIL}'); t.textContent = 'Adresa a fost copiată.'; }}
-  catch (e) {{ getSelection().selectAllChildren(document.getElementById('em')); t.textContent = 'Adresa e selectată: apasă Ctrl+C.'; }}
+// imaginea mărită: săgeți, tastele ← → și glisare, doar între capturile aceleiași aplicații (după ultima urmează prima)
+let lbShots = [], lbI = 0, lbX = null, lbSwiped = false;
+const lbShow = i => {{
+  lbI = (i + lbShots.length) % lbShots.length;
+  const src = lbShots[lbI].querySelector('img'), im = lb.querySelector('img');
+  im.src = src.src; im.alt = src.alt;
+  document.getElementById('lb-n').textContent = (lbI + 1) + ' / ' + lbShots.length;
 }};
+const lbClose = () => {{ if (!lb.classList.contains('on')) return; lb.classList.remove('on'); lbShots[lbI].focus({{preventScroll: true}}); }};
+document.querySelectorAll('.shot').forEach(b => b.onclick = () => {{
+  lbShots = [...b.parentElement.querySelectorAll('.shot')]; lbShow(lbShots.indexOf(b));
+  lb.classList.add('on'); document.getElementById('lb-next').focus({{preventScroll: true}});
+}});
+document.getElementById('lb-prev').onclick = e => {{ e.stopPropagation(); lbShow(lbI - 1); }};
+document.getElementById('lb-next').onclick = e => {{ e.stopPropagation(); lbShow(lbI + 1); }};
+lb.onclick = () => {{ if (lbSwiped) {{ lbSwiped = false; return; }} lbClose(); }};
+lb.addEventListener('touchstart', e => {{ lbSwiped = false; lbX = e.touches.length === 1 ? e.touches[0].clientX : null; }}, {{passive: true}});
+lb.addEventListener('touchend', e => {{
+  if (lbX === null) return;
+  const dx = e.changedTouches[0].clientX - lbX; lbX = null;
+  if (Math.abs(dx) > 45) {{ lbSwiped = true; setTimeout(() => lbSwiped = false, 350); lbShow(lbI + (dx < 0 ? 1 : -1)); }}
+}});
+addEventListener('keydown', e => {{
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') lbClose();
+  else if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+  else if (e.key === 'ArrowRight') lbShow(lbI + 1);
+}});
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {{ if (e.isIntersecting) {{ e.target.classList.add('on'); io.unobserve(e.target); }} }}), {{threshold: .12}}) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('on'));
 // „În cifre”: stats.json e actualizat zilnic de GitHub Actions; dacă lipsește, secțiunea rămâne ascunsă

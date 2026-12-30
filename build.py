@@ -278,8 +278,8 @@ header{{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);backdr
 .btn.android:hover{{background:rgba(163,230,53,.28)}}
 .btn.android.soon{{opacity:.55;cursor:default}} .btn.android.soon:hover{{background:rgba(163,230,53,.15);transform:none}}
 .btn.ios{{background:#e0389b;color:#fff;border-color:transparent}}   /* magenta, culoarea eAutoSense */
-.btn.android-web{{background:transparent;color:var(--lime);border:1.5px solid var(--lime)}}   /* varianta web pe Android: contur verde */
-.android-tag{{display:inline-block;padding:0 8px;border-radius:999px;border:1.5px solid var(--lime);color:var(--lime);font-size:13px;font-weight:700}}
+.btn.android-web{{background:#e8c26a;color:#3d2b00;border-color:transparent}} .btn.android-web:hover{{background:#dfb34f}}   /* versiune.web: auriul hărții județelor din eAutoSense, distinct de Google Play (verde) și ios.web (magenta) */
+.android-tag{{display:inline-block;padding:0 8px;border-radius:999px;background:#e8c26a;color:#3d2b00;font-size:13px;font-weight:700}}
 .btn.ios:hover{{background:#c72d87}}
 .phones{{position:relative;height:540px}}
 .phone{{position:absolute;width:240px;border-radius:34px;padding:9px;background:#0d0b19;border:1px solid rgba(255,255,255,.14);
@@ -291,13 +291,13 @@ header{{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);backdr
 @media (max-width:420px){{.phone{{width:160px}} .phones{{height:360px}}}}
 @keyframes floaty{{0%,100%{{translate:0 0}}50%{{translate:0 -10px}}}}
 /* secțiuni */
-section{{padding:72px 0;scroll-margin-top:64px}}
+section{{padding:72px 0;scroll-margin-top:64px}} #aplicatii{{padding-top:28px}}
 .ios-note{{margin:0 0 28px;padding:14px 18px;border-radius:14px;border:1px solid var(--line, rgba(0,0,0,.1));background:rgba(6,182,212,.08);font-size:15px;line-height:1.5}}
 .ios-note b{{color:var(--cyan)}}
 .ios-steps{{margin-top:10px}} .ios-steps ol{{margin:6px 0 0;padding-left:22px}} .ios-steps li{{margin:4px 0}}
 .ios-steps li b{{color:inherit}} .ios-tag{{display:inline-block;padding:0 8px;border-radius:999px;background:#e0389b;color:#fff;font-size:13px;font-weight:700}}
 .android-note{{margin-bottom:12px;background:rgba(163,230,53,.12)}} .android-note b{{color:var(--lime)}}
-.playlist{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:28px;padding:18px 20px;border-radius:18px;
+.playlist{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;padding:18px 20px;border-radius:18px;
   border:1px solid var(--line, rgba(0,0,0,.1));background:rgba(255,0,0,.05)}}
 .playlist b{{display:block;font-size:17px;margin-bottom:2px}} .playlist span{{color:var(--muted);font-size:14.5px}}
 .btn.yt{{background:#ff0033;color:#fff;border-color:transparent}} .btn.yt:hover{{background:#d9002b}}
@@ -373,6 +373,9 @@ footer .wrap{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
 <main id="acasa">
 
 <section id="aplicatii"><div class="wrap">
+  <div class="playlist reveal"><div><b>Toate aplicațiile, pe video</b><span>Prezentările video ale aplicațiilor, într-un singur playlist YouTube.</span></div>
+    <a class="btn yt" href="{PLAYLIST}" target="_blank" rel="noopener">▶ Playlist YouTube</a></div>
+
   <p class="ios-note android-note reveal"><b>Pentru Android:</b> instalare sigură, direct din Google Play, sursa oficială: aplicațiile sunt verificate de Google Play Protect, fără fișiere din surse necunoscute, și se actualizează automat.{AWEB_NOTE}</p>
   <div class="ios-note reveal"><b>Pentru iPhone:</b> toate cele 5 aplicații merg pe web, cu instalare din Safari, <b>fără reclame</b>, folosire <b>offline</b> și actualizare automată.
     <div class="ios-steps"><b>Instalarea unei aplicații:</b>
@@ -383,9 +386,6 @@ footer .wrap{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
     </ol></div></div>
   <div class="kicker">01 · Aplicații</div>
   <div class="apps">{''.join(card(a, i) for i, a in enumerate(APPS) if not a.get('hidden'))}</div>
-  <p class="note">Atinge o captură de ecran ca s-o vezi mărită.</p>
-  <div class="playlist reveal"><div><b>Toate aplicațiile, pe video</b><span>Prezentările video ale aplicațiilor, într-un singur playlist YouTube.</span></div>
-    <a class="btn yt" href="{PLAYLIST}" target="_blank" rel="noopener">▶ Playlist YouTube</a></div>
 </div></section>
 
 <section id="despre"><div class="wrap about">
